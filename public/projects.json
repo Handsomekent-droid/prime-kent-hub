@@ -12,6 +12,16 @@
       ]
     },
     {
+      "icon": "🎮", "name": "Free Arcade", "tag": "Prime Kent Dev Hub", "status": "live",
+      "desc": "Void Trials (trap platformer) and Void Dash (endless runner) — earn coins across both and unlock free premium on NEXORA VOIDREAPER.",
+      "features": ["Void Trials", "Void Dash", "Shared coin pool", "Free premium claim"],
+      "links": [
+        { "label": "Open Arcade", "href": "/arcade", "primary": true },
+        { "label": "Void Trials", "href": "/games" },
+        { "label": "Void Dash", "href": "/dash" }
+      ]
+    },
+    {
       "icon": "🛠", "name": "Free Tools", "tag": "Prime Kent Dev Hub", "status": "live",
       "desc": "Handy tools that run right in your browser: fancy text styler, QR maker, WhatsApp link maker, image shrinker, short links and status ideas.",
       "features": ["Text styler", "QR codes", "wa.me links", "Image shrink", "Short links"],
