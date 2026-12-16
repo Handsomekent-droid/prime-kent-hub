@@ -10,26 +10,26 @@ body{font-family:'Space Grotesk',system-ui,-apple-system,Segoe UI,Roboto,sans-se
 a{color:var(--a2)}
 .bg{position:fixed;inset:0;z-index:-2;background:var(--bg) url('/img/hero.jpg') center/cover no-repeat;filter:saturate(1.1)}
 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,3,15,.86),rgba(7,3,15,.94))}
-.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;animation:float 14s ease-in-out infinite;pointer-events:none}
-.o1{width:420px;height:420px;background:var(--a1);top:-120px;left:-100px}.o2{width:360px;height:360px;background:#ff2d95;bottom:-120px;right:-80px;animation-delay:-6s;opacity:.35}
+.orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(54px);opacity:.4;animation:float 14s ease-in-out infinite;pointer-events:none;will-change:transform}
+.o1{width:320px;height:320px;background:var(--a1);top:-120px;left:-100px}.o2{width:260px;height:260px;background:#ff2d95;bottom:-120px;right:-80px;animation-delay:-6s;opacity:.22}
 @keyframes float{50%{transform:translate(40px,30px) scale(1.1)}}
 html[data-calm=on] .orb{animation:none}
 /* nav */
-.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(7,3,15,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(7,3,15,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);margin-right:auto}
 .brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--a1),0 0 18px var(--glow)}
 .brand b{font:800 15px/1.1 Orbitron,sans-serif;letter-spacing:.06em;display:block}.brand small{font-size:11px;color:var(--a2);letter-spacing:.16em;text-transform:uppercase}
 .nav a.l{color:var(--mut);text-decoration:none;font-weight:500;padding:8px 12px;border-radius:10px}.nav a.l:hover{color:var(--tx)}.nav a.l.on{color:#fff;background:linear-gradient(90deg,var(--a1),transparent);background-color:rgba(255,255,255,.04)}
 .av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;cursor:pointer;border:0;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
-.menu{position:absolute;right:16px;top:60px;background:var(--panel2);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:200px;display:none}
+.menu{position:absolute;right:16px;top:60px;background:var(--panel2);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:8px;min-width:200px;display:none}
 .menu.open{display:block}.menu a,.menu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:10px;color:var(--tx);text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}.menu a:hover,.menu button:hover{background:rgba(255,255,255,.07)}
 .menu .who{padding:8px 12px;color:var(--mut);font-size:13px;border-bottom:1px solid var(--line);margin-bottom:6px;word-break:break-all}
 @media(max-width:640px){.nav a.l span{display:none}.brand small{display:none}}
 /* layout */
 .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 80px}
 .grid{display:grid;gap:18px;grid-template-columns:1.15fr .85fr}@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 10px 50px rgba(0,0,0,.35)}
+.card{background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 10px 50px rgba(0,0,0,.35)}
 .card+.card{margin-top:18px}.grid>.card+.card{margin-top:0}
 h1.t{font:800 clamp(28px,5vw,46px)/1.05 Orbitron,sans-serif;letter-spacing:.03em}
 h2{font:700 13px/1 'Space Grotesk',system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--a2);margin-bottom:14px}
@@ -74,7 +74,7 @@ ol.how{margin:14px 0 0 20px;color:var(--tx)}ol.how li{margin:7px 0}ol.how b{colo
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.toggle:first-child{border-top:0}
 .toggle small{display:block;color:var(--mut)}
 .switch{position:relative;width:48px;height:27px;flex:0 0 auto}.switch input{opacity:0;width:0;height:0}.switch s{position:absolute;inset:0;border-radius:99px;background:rgba(255,255,255,.14);transition:.2s;cursor:pointer}.switch s::after{content:"";position:absolute;width:21px;height:21px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.2s}.switch input:checked+s{background:linear-gradient(90deg,var(--a1),var(--a2))}.switch input:checked+s::after{transform:translateX(21px)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:var(--panel2);backdrop-filter:blur(14px);border:1px solid var(--line);padding:12px 18px;border-radius:14px;z-index:50;transition:.3s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{border-color:rgba(255,107,129,.5)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,40px);opacity:0;background:#1a0f30;border:1px solid var(--line);padding:12px 18px;border-radius:14px;z-index:50;transition:.3s;max-width:90vw;box-shadow:0 10px 36px rgba(0,0,0,.4)}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{border-color:rgba(255,107,129,.5)}
 .foot{text-align:center;color:var(--mut);font-size:12px;letter-spacing:.14em;margin-top:40px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.feat div{padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);font-weight:500}
 @media(max-width:520px){.feat{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}}
@@ -170,7 +170,7 @@ button.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 
   .nav .brand{flex:1}
   a.hbtn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);text-decoration:none;font-size:18px}
   body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;padding:8px 6px;border-radius:28px;background:rgba(18,8,40,.84);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 34px var(--glow)}
+  .tabbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;justify-content:space-around;padding:8px 6px;border-radius:28px;background:rgba(14,6,30,.92);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 34px var(--glow)}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 6px;text-decoration:none;color:var(--mut);font:600 10.5px 'Space Grotesk',system-ui,sans-serif;letter-spacing:.03em;position:relative;border-radius:20px;transition:color .2s,background .2s;-webkit-tap-highlight-color:transparent}
   .tabbar a i{display:block;line-height:0;transition:transform .22s cubic-bezier(.3,1.6,.5,1)}
   .tabbar a:active i{transform:scale(.88)}
@@ -185,7 +185,7 @@ button.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 
 
 /* ===== graphics pass ===== */
 .bg{overflow:hidden}
-.bg::before{content:"";position:absolute;inset:-60%;background:conic-gradient(from 0deg at 50% 50%,rgba(122,44,255,.22),rgba(255,45,149,.14),rgba(27,140,255,.16),rgba(122,44,255,.22));animation:spin 60s linear infinite;mix-blend-mode:screen;opacity:.8}
+.bg::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 0deg at 50% 50%,rgba(122,44,255,.28),rgba(255,45,149,.18),rgba(27,140,255,.2),rgba(122,44,255,.28));animation:spin 80s linear infinite;opacity:.45;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bg::after{background:linear-gradient(180deg,rgba(7,3,15,.80),rgba(7,3,15,.93)),linear-gradient(rgba(170,120,255,.055) 1px,transparent 1px) 0 0/46px 46px,linear-gradient(90deg,rgba(170,120,255,.055) 1px,transparent 1px) 0 0/46px 46px}
 html[data-calm=on] .bg::before{animation:none}
@@ -253,3 +253,54 @@ html[data-calm=on] .herostat .coin{animation:none}
 .ogring{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--a1) calc(var(--p,0)*1%),rgba(255,255,255,.08) 0);position:relative}
 .ogring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#140a28}
 .ogring span{position:relative;font:800 13px Orbitron,sans-serif;color:var(--a2)}
+
+/* ===== lighter-weight pass: pause all decorative motion when the tab/app isn't visible, and always respect reduced-motion ===== */
+html[data-tabhidden="1"] .orb,
+html[data-tabhidden="1"] .bg::before,
+html[data-tabhidden="1"] .dot.on,
+html[data-tabhidden="1"] .btn:not(.ghost):not(.bad)::after,
+html[data-tabhidden="1"] .orbit .ring,
+html[data-tabhidden="1"] .herostat .coin,
+html[data-tabhidden="1"] .tabbar a.fab i,
+html[data-tabhidden="1"] .tabbar a.fab::after,
+html[data-tabhidden="1"] .ticker .car{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .orb,.bg::before,.dot.on,.btn:not(.ghost):not(.bad)::after,.orbit .ring,.herostat .coin,.tabbar a.fab i,.tabbar a.fab::after,.ticker .car,.step.run i::after{animation:none!important}
+}
+
+/* ===== scroll-reveal (lightweight, IntersectionObserver-driven in app.js; no-op where unused) ===== */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+/* feature chips get a bit of life on hover, free (no running cost while idle) */
+.feat div{transition:transform .2s ease,border-color .2s ease,background-color .2s ease}
+@media(hover:hover){.feat div:hover{transform:translateY(-3px);border-color:var(--a2);background:rgba(255,255,255,.07)}}
+.explore a{transition:transform .15s ease,border-color .15s ease}
+@media(hover:hover){.explore a:hover{transform:translateY(-2px);border-color:var(--a2)}}
+
+/* ===== live command ticker (homepage): a tiny faked terminal so people see the bot "talk" before pairing ===== */
+.ticker{margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.3);font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;min-height:70px}
+.ticker .tin{color:var(--a2)}
+.ticker .tout{color:var(--mut);display:block;margin-top:2px}
+.ticker .car{display:inline-block;width:7px;transform:translateY(2px);background:var(--a2);animation:car 1s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+
+/* ===== Void Trials arcade ===== */
+.gamewrap{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#0b0618;touch-action:none}
+.gamewrap canvas{display:block;width:100%;aspect-ratio:480/270;image-rendering:pixelated}
+.gmsg{position:absolute;left:10px;right:10px;bottom:10px;padding:10px 14px;border-radius:12px;background:rgba(10,4,24,.88);border:1px solid var(--line);font-size:13px;backdrop-filter:blur(6px)}
+.gtouch{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;pointer-events:none}
+.gtouch button{pointer-events:auto;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:rgba(10,4,24,.55);color:#fff;font-size:20px;-webkit-tap-highlight-color:transparent;user-select:none}
+.gbtn-l{margin-right:8px}
+.gbtn-j,.gbtn-s{background:linear-gradient(135deg,var(--a1),var(--a2))!important;box-shadow:0 0 18px var(--glow)}
+.gstart{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,2,12,.55);pointer-events:none}
+.gstart .btn{pointer-events:auto}
+.gstart.hide{display:none}
+@media(hover:hover){.gtouch{display:none}} /* keyboard users on desktop don't need the overlay */
+.ghint{color:var(--mut);font-size:12.5px;margin-top:10px;text-align:center}
+.levelpicker{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.lvlbtn{padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--mut);font:600 12.5px 'Space Grotesk',system-ui,sans-serif;cursor:pointer}
+.lvlbtn.on{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+.lvlbtn.locked{opacity:.5;cursor:not-allowed}
+@media(max-width:520px){.gtouch button{width:46px;height:46px}}

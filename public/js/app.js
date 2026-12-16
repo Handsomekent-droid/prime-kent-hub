@@ -23,6 +23,60 @@
   }
   applyPrefs();
   try { const rf = new URLSearchParams(location.search).get('ref'); if (rf && /^[a-f0-9]{8}$/.test(rf)) localStorage.setItem('pk_ref', rf); } catch {}
+
+  // --- lighter by default: pause every decorative animation (orbs, spinning bg, pulsing dots, the FAB glow...)
+  // the instant the tab/app isn't actually visible. CSS does the pausing (html[data-tabhidden]); this just flips it.
+  function setTabHidden(v) { document.documentElement.setAttribute('data-tabhidden', v ? '1' : '0'); }
+  setTabHidden(document.hidden);
+  document.addEventListener('visibilitychange', () => setTabHidden(document.hidden));
+
+  // --- scroll-reveal: any element with class="reveal" fades/slides in once, the first time it enters view.
+  // Pages that don't use the class pay nothing for this.
+  function wireReveal() {
+    const nodes = document.querySelectorAll('.reveal:not(.in)');
+    if (!nodes.length) return;
+    if (!('IntersectionObserver' in window)) { nodes.forEach((n) => n.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    nodes.forEach((n) => io.observe(n));
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireReveal); else wireReveal();
+
+  // --- a tiny faked "live command" terminal: cycles through sample .command -> reply pairs, typing them out.
+  // Purely cosmetic/front-end (no bot, no API, no pairing) — just something to watch while deciding to sign up.
+  function ticker(node, pairs, opts = {}) {
+    if (!node || !pairs || !pairs.length) return;
+    const typeSpeed = opts.typeSpeed || 28, holdMs = opts.holdMs || 1400, gapMs = opts.gapMs || 650;
+    let i = 0, stopped = false;
+    node.innerHTML = '<span class="tin"></span><span class="tout"></span><span class="car">&nbsp;</span>';
+    const tin = node.querySelector('.tin'), tout = node.querySelector('.tout');
+    async function type(el, text) {
+      for (let c = 0; c < text.length; c++) {
+        if (stopped || document.hidden) { el.textContent = text; return; } // don't keep typing while tab is hidden
+        el.textContent += text[c];
+        await new Promise((r) => setTimeout(r, typeSpeed));
+      }
+    }
+    async function loop() {
+      while (!stopped) {
+        const [cmd, reply] = pairs[i % pairs.length]; i++;
+        tin.textContent = ''; tout.textContent = '';
+        await type(tin, cmd);
+        await new Promise((r) => setTimeout(r, 220));
+        await type(tout, reply);
+        await new Promise((r) => setTimeout(r, holdMs));
+        for (let k = cmd.length + reply.length; k >= 0 && !stopped; k--) {
+          tin.textContent = (cmd + reply).slice(0, Math.min(k, cmd.length));
+          tout.textContent = k > cmd.length ? reply.slice(0, k - cmd.length) : '';
+          await new Promise((r) => setTimeout(r, 6));
+        }
+        await new Promise((r) => setTimeout(r, gapMs));
+      }
+    }
+    loop();
+    return () => { stopped = true; };
+  }
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
   let installEvt = null;
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvt = e; document.dispatchEvent(new Event('pk-installable')); });
@@ -79,7 +133,7 @@
     });
     document.body.append(bar);
   }
-  const NAV = [['projects', '🏠', 'Projects', '/projects'], ['pair', '🔗', 'Pair', '/pair'], ['tools', '🛠', 'Tools', '/tools'], ['community', '🌐', 'Community', '/community'], ['cmds', '📚', 'Commands', '/commands'], ['account', '👤', 'Account', '/account']];
+  const NAV = [['projects', '🏠', 'Projects', '/projects'], ['pair', '🔗', 'Pair', '/pair'], ['tools', '🛠', 'Tools', '/tools'], ['games', '🎮', 'Arcade', '/arcade'], ['community', '🌐', 'Community', '/community'], ['cmds', '📚', 'Commands', '/commands'], ['account', '👤', 'Account', '/account']];
   function nav(active, session, profile) {
     const u = session?.user; const name = profile?.display_name || displayName(u);
     let isAdm = false; try { isAdm = sessionStorage.getItem('pk_admin') === '1'; } catch {}
@@ -135,5 +189,5 @@
 
   function footer() { document.body.append(el('div', { class: 'foot', text: 'PRIME KENT DEV HUB · NEXORA NEMESIS 404 · DEV × PRIME × KILLER × KENT' })); }
 
-  window.Hub = { countUp, checkAdmin, install, canInstall: () => !!installEvt, cfg, sb, configured, $, el, toast, chrome, getSession, requireAuth, displayName, loadProfile, saveProfile, nav, signOut, api, applyPrefs, COUNTRIES, footer };
+  window.Hub = { countUp, checkAdmin, install, canInstall: () => !!installEvt, cfg, sb, configured, $, el, toast, chrome, getSession, requireAuth, displayName, loadProfile, saveProfile, nav, signOut, api, applyPrefs, COUNTRIES, footer, ticker, wireReveal };
 })();

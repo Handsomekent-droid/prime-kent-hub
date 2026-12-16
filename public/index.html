@@ -9,8 +9,13 @@
       <span class="pill">⚡ NO TELEGRAM NEEDED</span>
       <h1 class="t" style="margin-top:16px">Link your WhatsApp to <span class="grad">Nexora Nemesis 404</span></h1>
       <p class="lead">Create a free account, enter your number, type the pairing code in WhatsApp — your bot is online in seconds. Manage every linked number from one dashboard.</p>
-      <div class="feat"><div>⚡ 440+ commands</div><div>📥 YouTube · TikTok · IG</div><div>🎭 Anime GIF reactions</div><div>🛡 Group admin tools</div><div>🔗 Up to 10 numbers</div><div>🆓 Free to use</div></div>
-      <div class="explore"><a href="/projects">🏠 Projects</a><a href="/tools">🛠 Free tools</a><a href="/commands">📚 Commands</a></div>
+
+      <div class="stats reveal" style="grid-template-columns:repeat(3,1fr);margin-top:20px"><div class="stat"><b id="sHome1">440+</b><span>Commands</span></div><div class="stat"><b id="sHome2">10</b><span>Numbers each</span></div><div class="stat"><b>Free</b><span>Always</span></div></div>
+
+      <div class="ticker reveal" id="liveTicker" aria-hidden="true"></div>
+
+      <div class="feat reveal"><div>⚡ 440+ commands</div><div>📥 YouTube · TikTok · IG</div><div>🎭 Anime GIF reactions</div><div>🛡 Group admin tools</div><div>🔗 Up to 10 numbers</div><div>🆓 Free to use</div></div>
+      <div class="explore reveal"><a href="/projects">🏠 Projects</a><a href="/tools">🛠 Free tools</a><a href="/commands">📚 Commands</a><a href="/arcade">🎮 Arcade — earn premium</a></div>
     </div>
     <div class="card" id="authCard">
       <div class="tabs" id="modeTabs"><button class="on" data-m="signin">Sign in</button><button data-m="signup">Create account</button></div>
@@ -34,8 +39,34 @@
       <div id="msg" class="msg hide"></div>
     </div>
   </div>
+
+  <div class="reveal" style="margin-top:36px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <h2 style="margin-bottom:0">🎮 Free Arcade</h2>
+      <a href="/arcade" style="text-decoration:none;color:var(--a2);font-size:13px;font-weight:600">See all →</a>
+    </div>
+    <p class="lead" style="font-size:14px;margin-top:6px">Play for free, earn coins, unlock premium on <b style="color:var(--a2)">NEXORA VOIDREAPER</b>. No pairing or account keys involved.</p>
+    <div class="promo2" style="margin-top:14px">
+      <a class="ptile g1" href="/games"><span class="ic">💀</span><b>Void Trials</b><small>Trap platformer — floors lie, timing is everything</small></a>
+      <a class="ptile g2" href="/dash"><span class="ic">🏃</span><b>Void Dash</b><small>Endless 3-lane runner — jump, duck, swerve forever</small></a>
+    </div>
+  </div>
+
   <div class="foot">PRIME KENT DEV HUB · NEXORA NEMESIS 404</div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="/js/config.js"></script><script src="/js/app.js"></script><script src="/js/login.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('#sHome1,#sHome2').forEach(function(n){ Hub.countUp(n); });
+  Hub.ticker(document.getElementById('liveTicker'), [
+    ['.menu', 'opens the hub — 440+ commands sorted by category ⚡'],
+    ['.song faded', 'downloading "Faded"... 🎧 here you go!'],
+    ['.sticker', 'reply to any pic — turned into a sticker in 2s'],
+    ['.welcome on', 'new members now get greeted automatically 👋'],
+    ['.tarot', '🔮 The Tower — big change is coming. embrace it.'],
+    ['.antidelete group on', 'deleted messages in this group now come to you privately 🗑']
+  ]);
+})();
+</script>
 </body></html>
