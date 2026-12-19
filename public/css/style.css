@@ -254,6 +254,25 @@ html[data-calm=on] .herostat .coin{animation:none}
 .ogring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#140a28}
 .ogring span{position:relative;font:800 13px Orbitron,sans-serif;color:var(--a2)}
 
+/* ===== app-style row list (chat-list style navigation: icon, title, subtitle, chevron) ===== */
+.rowlist{display:flex;flex-direction:column}
+.rowitem{display:flex;align-items:center;gap:13px;padding:13px 2px;text-decoration:none;color:var(--tx);border-bottom:1px solid rgba(160,110,255,.12);-webkit-tap-highlight-color:transparent}
+.rowlist .rowitem:last-child{border-bottom:0}
+.rowitem:active{background:rgba(255,255,255,.04);margin:0 -16px;padding-left:18px;padding-right:18px}
+.rowitem .ric{width:46px;height:46px;border-radius:15px;flex:none;display:grid;place-items:center;font-size:21px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.rowitem .ric.g1{background:linear-gradient(135deg,#7a2cff,#ff2d95)}.rowitem .ric.g2{background:linear-gradient(135deg,#1b8cff,#12b886)}
+.rowitem .ric.g3{background:linear-gradient(135deg,#ff8f1f,#ff2d55)}.rowitem .ric.g4{background:linear-gradient(135deg,#12b886,#5a2cff)}
+.rowitem.soon .ric{filter:grayscale(.5);opacity:.6}
+.rowtx{flex:1;min-width:0}
+.rowtx b{display:block;font-size:15.5px;font-weight:700}
+.rowtx small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem .rmeta{flex:none;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px}
+.rowitem .rchev{font-size:19px;color:rgba(255,255,255,.28)}
+.rowitem.soon{opacity:.6}
+.rowitem.soon .rowtx b{color:var(--mut)}
+.rbadge{font-size:10.5px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.rbadge.live{background:rgba(74,222,128,.14);color:var(--ok)}
+
 /* ===== lighter-weight pass: pause all decorative motion when the tab/app isn't visible, and always respect reduced-motion ===== */
 html[data-tabhidden="1"] .orb,
 html[data-tabhidden="1"] .bg::before,

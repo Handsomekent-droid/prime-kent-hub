@@ -9,20 +9,27 @@
   try { const c = await (await fetch('/commands.json')).json(); if (c.total) $('sCmd').textContent = c.total; } catch {}
   $('sProj').textContent = (data.projects || []).filter((p) => p.status !== 'soon').length;
   document.querySelectorAll('.stat b').forEach((n) => Hub.countUp(n));
-  const box = $('list');
-  (data.projects || []).forEach((p, i) => {
-    const g = 'g' + ((i % 4) + 1);
-    const links = el('div', { class: 'links' });
-    (p.links || []).forEach((l) => {
-      const href = l.href === '@channel' ? (Hub.cfg.CHANNEL || '#') : l.href;
-      if (!/^(\/|https?:\/\/)/.test(href)) return;
-      const a = el('a', { class: l.primary ? 'pri ' + g : '', href, text: l.label });
-      if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
-      links.append(a);
-    });
-    box.append(el('div', { class: 'card pcard' + (p.status === 'soon' ? ' soon' : '') },
-      el('div', { class: 'top' }, el('div', { class: 'big ' + g, text: p.icon || '✨' }), el('div', {}, el('h3', { text: p.name }), el('div', { class: 'tg', text: p.tag || '' }))),
-      el('p', { class: 'hint', text: p.desc || '' }),
-      (p.features || []).length ? el('ul', {}, ...p.features.map((f) => el('li', { text: f }))) : '', links));
+
+  const live = $('list'), soon = $('listSoon');
+  let gi = 0;
+  (data.projects || []).forEach((p) => {
+    const isSoon = p.status === 'soon';
+    const g = 'g' + ((gi++ % 4) + 1);
+    const primary = (p.links || []).find((l) => l.primary) || (p.links || [])[0];
+    const href = primary ? (primary.href === '@channel' ? (Hub.cfg.CHANNEL || '#') : primary.href) : null;
+    const extCount = (p.links || []).length - 1;
+    const sub = p.tag || p.desc || '';
+    const row = el(href ? 'a' : 'div', {
+      class: 'rowitem' + (isSoon ? ' soon' : ''),
+      ...(href ? { href } : {})
+    },
+      el('div', { class: 'ric ' + g, text: p.icon || '✨' }),
+      el('div', { class: 'rowtx' }, el('b', { text: p.name }), el('small', { text: sub })),
+      isSoon ? el('span', { class: 'rbadge', text: 'SOON' }) : el('span', { class: 'rmeta' }, el('span', { class: 'rbadge live', text: 'LIVE' }), extCount > 0 ? el('span', { text: '+' + extCount }) : ''),
+      href ? el('span', { class: 'rchev', text: '›' }) : ''
+    );
+    if (href && /^https?:/.test(href)) { row.target = '_blank'; row.rel = 'noopener'; }
+    (isSoon ? soon : live).append(row);
   });
+  if (soon.children.length > 1) soon.classList.remove('hide');
 })();
